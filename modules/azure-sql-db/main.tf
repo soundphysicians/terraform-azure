@@ -83,7 +83,8 @@ resource "azurerm_mssql_server" "server" {
   lifecycle {
     ignore_changes = [
       # Ignore identity so TF doesn't consider it to be a change
-      identity
+      identity,
+      express_vulnerability_assessment_enabled
     ]
   }
 
